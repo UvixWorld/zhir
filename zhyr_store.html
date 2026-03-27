@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ЖЫР — Лучший Магазин Игр</title>
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --p:#7c3aed;--pd:#4c1d95;--pl:#a78bfa;--pg:#6d28d9;
+  --bg:#0d0917;--bgm:#150b25;--bgc:#1c1030;
+  --tx:#e9d5ff;--td:#c4b5fd;--tm:#7c5fbf;
+  --ac:#f59e0b;--gr:#10b981;--rd:#ef4444;
+  --bo:rgba(124,58,237,.3);--sh:0 0 30px rgba(124,58,237,.4);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Rubik',sans-serif;background:var(--bg);color:var(--tx);overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+.htop{background:var(--pd);padding:4px 0;font-size:11px}
+.htop-i{max-width:1200px;margin:0 auto;padding:0 20px;display:flex;justify-content:flex-end;gap:16px;color:var(--td)}
+.htop-i a{color:var(--td)}.htop-i a:hover{color:#fff}
+.hmain{max-width:1200px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:20px}
+.logo{font-family:'Russo One',sans-serif;font-size:38px;color:#fff;text-shadow:0 0 20px var(--pl),0 0 60px var(--p);letter-spacing:6px;line-height:1.1}
+.logo-sub{display:block;font-family:'Rubik',sans-serif;font-size:9px;letter-spacing:8px;color:var(--td);font-weight:500}
+nav{display:flex;gap:2px;flex:1}
+nav a{color:var(--td);padding:8px 14px;border-radius:4px;font-size:13px;font-weight:500;transition:.2s;text-transform:uppercase;letter-spacing:.5px}
+nav a:hover,nav a.act{background:var(--p);color:#fff}
+.hact{margin-left:auto;display:flex;align-items:center;gap:10px}
+.sbr{display:flex;background:var(--bgm);border:1px solid var(--bo);border-radius:4px;overflow:hidden}
+.sbr input{background:none;border:none;color:var(--tx);padding:7px 12px;font-size:13px;outline:none;width:200px;font-family:'Rubik',sans-serif}
+.sbr input::placeholder{color:var(--tm)}
+.sbr button{background:var(--p);border:none;color:#fff;padding:7px 12px;cursor:pointer}
+.btn-in{background:var(--gr);color:#fff;border:none;padding:8px 16px;border-radius:4px;font-size:13px;font-weight:700;cursor:pointer}
+.snav{background:var(--bgm);border-bottom:1px solid var(--bo)}
+.snav-i{max-width:1200px;margin:0 auto;padding:0 20px;display:flex}
+.snav-i a{color:var(--td);padding:10px 16px;font-size:13px;font-weight:500;transition:.2s;border-bottom:2px solid transparent;display:block}
+.snav-i a:hover,.snav-i a.act{color:var(--tx);border-bottom-color:var(--pl)}
+.hero{background:linear-gradient(135deg,#0d0917,#1a063b,#0d0917);border-bottom:1px solid var(--bo);position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 80% at 50% 50%,rgba(124,58,237,.12),transparent 70%)}
+.hero-i{max-width:1200px;margin:0 auto;padding:60px 20px;text-align:center;position:relative}
+.hbadge{display:inline-block;background:var(--p);color:#fff;padding:4px 14px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:16px;box-shadow:0 0 20px rgba(124,58,237,.6)}
+.hero h1{font-family:'Russo One',sans-serif;font-size:52px;line-height:1.1;margin-bottom:16px}
+.hero h1 span{color:var(--pl)}
+.hero p{font-size:16px;color:var(--td);max-width:520px;margin:0 auto 28px;line-height:1.6}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-p{background:var(--p);color:#fff;border:none;padding:14px 32px;border-radius:6px;font-size:15px;font-weight:700;cursor:pointer;transition:.25s;box-shadow:0 0 20px rgba(124,58,237,.5);font-family:'Rubik',sans-serif}
+.btn-p:hover{background:var(--pg);transform:translateY(-2px)}
+.btn-s{background:rgba(124,58,237,.15);color:var(--tx);border:1px solid var(--bo);padding:14px 32px;border-radius:6px;font-size:15px;font-weight:600;cursor:pointer;font-family:'Rubik',sans-serif}
+.ticker-w{background:var(--pd);padding:8px 0;overflow:hidden;border-top:1px solid var(--bo);border-bottom:1px solid var(--bo)}
+.ticker{display:flex;gap:60px;animation:tick 35s linear infinite;white-space:nowrap;font-size:12px;color:var(--td);width:max-content}
+@keyframes tick{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.ticker em{color:var(--ac);font-style:normal;font-weight:700}
+.main{max-width:1200px;margin:0 auto;padding:40px 20px}
+.sec-t{font-family:'Russo One',sans-serif;font-size:20px;color:var(--tx);margin-bottom:20px;display:flex;align-items:center;gap:12px}
+.sec-t::after{content:'';flex:1;height:1px;background:var(--bo)}
+.badge{font-family:'Rubik',sans-serif;font-size:11px;font-weight:700;background:var(--ac);color:#000;padding:2px 8px;border-radius:3px;letter-spacing:1px}
+.feat{border-radius:12px;overflow:hidden;border:1px solid var(--bo);margin-bottom:40px;box-shadow:var(--sh);background:var(--bgc);display:grid;grid-template-columns:1fr 360px;min-height:320px;transition:.3s;cursor:pointer}
+.feat:hover{box-shadow:0 0 50px rgba(124,58,237,.5);border-color:var(--pl);transform:translateY(-2px)}
+.feat-img{position:relative;overflow:hidden}
+.feat-img img{width:100%;height:100%;object-fit:cover;transition:.4s;display:block}
+.feat:hover .feat-img img{transform:scale(1.04)}
+.feat-img::after{content:'';position:absolute;right:0;top:0;bottom:0;width:80px;background:linear-gradient(90deg,transparent,var(--bgc))}
+.feat-info{padding:26px;display:flex;flex-direction:column;justify-content:space-between}
+.ftag{display:inline-block;border-radius:3px;padding:3px 10px;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px}
+.ftag.new{background:rgba(245,158,11,.2);border:1px solid var(--ac);color:var(--ac)}
+.ftag.red{background:rgba(239,68,68,.2);border:1px solid var(--rd);color:var(--rd)}
+.ftag.grn{background:rgba(16,185,129,.2);border:1px solid var(--gr);color:var(--gr)}
+.ftag.pur{background:rgba(124,58,237,.2);border:1px solid var(--p);color:var(--pl)}
+.fname{font-family:'Russo One',sans-serif;font-size:26px;margin-bottom:8px;line-height:1.2}
+.fdesc{font-size:13px;color:var(--td);line-height:1.6;margin-bottom:12px;flex:1}
+.fquote{background:rgba(124,58,237,.15);border-left:3px solid var(--pl);padding:10px 14px;border-radius:0 6px 6px 0;font-size:12px;color:var(--td);font-style:italic;margin-bottom:14px}
+.fmeta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.mtag{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:var(--td);padding:3px 10px;border-radius:3px;font-size:11px}
+.fpr{display:flex;align-items:center;justify-content:space-between}
+.pr-bl{display:flex;align-items:center;gap:10px}
+.disc{background:var(--ac);color:#000;font-weight:900;padding:4px 8px;border-radius:3px;font-size:15px}
+.orig{color:var(--tm);text-decoration:line-through;font-size:13px}
+.final{font-size:24px;font-weight:900;color:var(--gr)}
+.btn-buy{background:var(--gr);color:#fff;border:none;padding:12px 22px;border-radius:6px;font-size:14px;font-weight:700;cursor:pointer;transition:.2s;font-family:'Rubik',sans-serif}
+.btn-buy:hover{background:#059669;transform:translateY(-1px)}
+.btn-buy.red-btn{background:var(--rd)}.btn-buy.red-btn:hover{background:#dc2626}
+.rrow{display:flex;align-items:center;gap:6px;margin-bottom:10px}
+.rstars{color:var(--ac);font-size:14px}
+.rtext{font-size:12px;color:var(--td)}.rtext strong{color:var(--gr)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-bottom:48px}
+.gc{background:var(--bgc);border:1px solid var(--bo);border-radius:8px;overflow:hidden;transition:.25s;cursor:pointer;display:block}
+.gc:hover{border-color:var(--pl);transform:translateY(-4px);box-shadow:0 8px 30px rgba(124,58,237,.4)}
+.gc-img{width:100%;aspect-ratio:16/7;object-fit:cover;display:block;transition:.3s}
+.gc:hover .gc-img{transform:scale(1.05)}
+.gc-bod{padding:12px}
+.gc-name{font-size:13px;font-weight:700;margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gc-tags{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
+.ctag{background:rgba(124,58,237,.2);color:var(--tm);padding:1px 6px;border-radius:2px;font-size:10px}
+.gc-pr{display:flex;align-items:center;justify-content:space-between;margin-top:4px}
+/* MODALS */
+.ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:1000;overflow-y:auto;backdrop-filter:blur(6px);padding:30px 16px}
+.ov.show{display:block}
+.modal{max-width:980px;margin:0 auto;background:var(--bg);border:1px solid var(--bo);border-radius:12px;overflow:hidden;box-shadow:0 0 60px rgba(124,58,237,.5);position:relative}
+.mcl{position:absolute;top:10px;right:14px;background:rgba(0,0,0,.5);border:1px solid var(--bo);border-radius:50%;width:34px;height:34px;display:flex;align-items:center;justify-content:center;color:var(--td);font-size:22px;cursor:pointer;z-index:10;transition:.2s;border:none}
+.mcl:hover{color:#fff;background:rgba(124,58,237,.4)}
+.mhi{width:100%;height:300px;object-fit:cover;display:block}
+.mbody{display:grid;grid-template-columns:1fr 300px}
+.ml{padding:28px;border-right:1px solid var(--bo)}
+.mr{padding:24px;background:var(--bgm)}
+.mtitle{font-family:'Russo One',sans-serif;font-size:28px;margin-bottom:6px}
+.mbc{font-size:12px;color:var(--tm);margin-bottom:20px}
+.mbc a{color:var(--pl)}.mbc a:hover{text-decoration:underline}
+.mshots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:24px}
+.mshots img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:4px;border:1px solid var(--bo);transition:.2s;cursor:pointer}
+.mshots img:hover{border-color:var(--pl);transform:scale(1.03)}
+.mabout h3{font-family:'Russo One',sans-serif;font-size:14px;margin-bottom:10px;color:var(--pl);text-transform:uppercase;letter-spacing:1px}
+.mabout p{font-size:13px;color:var(--td);line-height:1.7;margin-bottom:10px}
+.mbox{background:rgba(124,58,237,.15);border:1px solid var(--p);border-radius:8px;padding:16px;margin:14px 0;font-size:14px;color:var(--tx);font-weight:500;line-height:1.6}
+.mbox.r{background:rgba(239,68,68,.1);border-color:rgba(239,68,68,.35);color:#fca5a5;font-weight:400;font-size:13px}
+.msh{font-size:11px;font-weight:700;color:var(--tm);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:8px;margin-top:16px}
+.mrev{background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.3);border-radius:6px;padding:10px 14px;margin-bottom:6px}
+.mrev .rt{font-size:13px;font-weight:700;color:var(--gr)}
+.mrev .rc{font-size:11px;color:var(--tm)}
+.mrev.mix .rt{color:var(--td)}
+.mbox-buy{background:var(--bgc);border:1px solid var(--bo);border-radius:8px;padding:16px;margin-bottom:12px}
+.btp{font-size:13px;font-weight:700;margin-bottom:10px}
+.bpr{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.ftsec{margin-top:16px}
+.fi{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid rgba(124,58,237,.12);font-size:12px;color:var(--td)}
+.fi .ico{font-size:15px;width:22px;text-align:center}
+.mfoo{padding:20px 28px;background:var(--bgm);border-top:1px solid var(--bo);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.cbadge{background:var(--rd);color:#fff;padding:4px 12px;border-radius:4px;font-size:12px;font-weight:700;display:inline-block;margin-bottom:8px;animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.65}}
+footer{background:var(--bgm);border-top:1px solid var(--bo);padding:36px 20px;margin-top:40px}
+.fi-i{max-width:1200px;margin:0 auto}
+.flogo{font-family:'Russo One',sans-serif;font-size:28px;color:#fff;text-shadow:0 0 20px var(--pl);letter-spacing:4px;margin-bottom:10px}
+.flinks{display:flex;gap:20px;flex-wrap:wrap;margin-bottom:16px}
+.flinks a{color:var(--tm);font-size:12px}.flinks a:hover{color:var(--td)}
+.fcp{font-size:11px;color:var(--tm)}
+@media(max-width:768px){
+  .feat{grid-template-columns:1fr}.feat-img{height:200px}.feat-img::after{display:none}
+  .mbody{grid-template-columns:1fr}.mshots{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:30px}
+}
+</style>
+</head>
+<body>
+
+<header style="background:var(--bgm);border-bottom:1px solid var(--bo);position:sticky;top:0;z-index:100;backdrop-filter:blur(20px)">
+  <div class="htop"><div class="htop-i"><a href="#">Войти в ЖЫР</a><a href="#">Язык: Русский</a><a href="#">Поддержка</a></div></div>
+  <div class="hmain">
+    <a href="#" class="logo">ЖЫР<span class="logo-sub">МАГАЗИН</span></a>
+    <nav><a href="#" class="act">МАГАЗИН</a><a href="#">СООБЩЕСТВО</a><a href="#">О НАС</a><a href="#">ПОДДЕРЖКА</a></nav>
+    <div class="hact">
+      <div class="sbr"><input type="text" placeholder="Поиск игр..."><button>🔍</button></div>
+      <button class="btn-in">Войти</button>
+    </div>
+  </div>
+</header>
+
+<div class="snav"><div class="snav-i">
+  <a href="#" class="act">Главная</a><a href="#">Новинки</a><a href="#">Популярное</a>
+  <a href="#">Скидки 🔥</a><a href="#">Бесплатные</a><a href="#">Ранний доступ</a><a href="#">Мастерская</a>
+</div></div>
+
+<div class="ticker-w"><div class="ticker">
+  <em>🔥 АКЦИЯ!</em>&nbsp;GTA 6 — только в ЖЫР на ПК &nbsp;•&nbsp;
+  <em>🎮</em>&nbsp;CS2 со встроенными читами и нормальными патронами — 10 рублей! &nbsp;•&nbsp;
+  <em>💀</em>&nbsp;Рейдни Лешу в Rust — он убежит со школы &nbsp;•&nbsp;
+  <em>👑</em>&nbsp;ЖЫР — не Steam. ЖЫР лучше. &nbsp;•&nbsp;
+  <em>🔥 АКЦИЯ!</em>&nbsp;GTA 6 — только в ЖЫР на ПК &nbsp;•&nbsp;
+  <em>🎮</em>&nbsp;CS2 со встроенными читами и нормальными патронами — 10 рублей! &nbsp;•&nbsp;
+  <em>💀</em>&nbsp;Рейдни Лешу в Rust — он убежит со школы &nbsp;•&nbsp;
+  <em>👑</em>&nbsp;ЖЫР — не Steam. ЖЫР лучше. &nbsp;•&nbsp;
+</div></div>
+
+<div class="hero">
+  <div class="hero-i">
+    <div class="hbadge">✨ Добро пожаловать в ЖЫР</div>
+    <h1>Лучший магазин игр<br><span>для настоящих жыров</span></h1>
+    <p>Тысячи игр. Нормальные патроны. Встроенные читы. Леша уже в панике. Rockstar завидует.</p>
+    <div class="hero-btns">
+      <button class="btn-p" onclick="document.getElementById('games').scrollIntoView({behavior:'smooth'})">Смотреть игры →</button>
+      <button class="btn-s">Установить ЖЫР</button>
+    </div>
+  </div>
+</div>
+
+<div class="main" id="games">
+
+  <div class="sec-t">🏆 Хит продаж <span class="badge">🌟 ТОЛЬКО В ЖЫР</span></div>
+  <div class="feat" onclick="openModal('gta6')">
+    <div class="feat-img">
+      <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3240220/4c8d7ce5142a528bdac68c093bd1bcc720e2baee/capsule_616x353.jpg?t=1765479644" alt="GTA 6">
+    </div>
+    <div class="feat-info">
+      <div>
+        <span class="ftag new">🌟 ПК ЭКСКЛЮЗИВ 2025</span>
+        <div class="fname">Grand Theft Auto VI</div>
+        <div class="rrow"><div class="rstars">★★★★★</div><div class="rtext"><strong>Крайне положительные</strong> (1,337,666 отзывов)</div></div>
+        <div class="fdesc">Вайс-Сити. Лусия. Джейсон. Самая большая открытая карта в истории. Rockstar сделали невозможное. Консоли рыдают — ПК торжествует. Только в ЖЫР.</div>
+        <div class="fquote">🦩 "Консольщики два года ждали, а ЖЫР выкатил ПК версию первым. Без предупреждения. Просто потому что может."</div>
+        <div class="fmeta"><span class="mtag">Открытый мир</span><span class="mtag">Экшен</span><span class="mtag">Криминал</span><span class="mtag">Вайс-Сити</span></div>
+      </div>
+      <div class="fpr">
+        <div class="pr-bl"><span class="disc">-30%</span><span class="orig">3 999 ₽</span><span class="final">2 799 ₽</span></div>
+        <button class="btn-buy">В корзину 🛒</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-t">🎮 Популярные игры</div>
+  <div class="grid">
+    <div class="gc" onclick="openModal('rust')">
+      <img class="gc-img" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/252490/c05e66e166b0fc5fc2a06711d7bfa1b4cb2f45f6/capsule_616x353.jpg?t=1771871433" alt="Rust">
+      <div class="gc-bod">
+        <div class="gc-name">Rust — Рейд на Лешу</div>
+        <div class="gc-tags"><span class="ctag">Выживание</span><span class="ctag">Рейды</span><span class="ctag">💀 Леша</span></div>
+        <div class="gc-pr"><span style="color:var(--gr);font-weight:900;font-size:16px">1 999 ₽</span><span style="background:var(--ac);color:#000;padding:2px 8px;border-radius:3px;font-size:12px;font-weight:700">-40%</span></div>
+      </div>
+    </div>
+    <div class="gc" onclick="openModal('cs2')">
+      <img class="gc-img" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/730/capsule_616x353.jpg?t=1749053861" alt="CS2">
+      <div class="gc-bod">
+        <div class="gc-name">CS2 (с читами и патронами)</div>
+        <div class="gc-tags"><span class="ctag">Шутер</span><span class="ctag">🎯 Читы</span><span class="ctag">💰 10 руб</span></div>
+        <div class="gc-pr"><span style="color:var(--gr);font-weight:900;font-size:16px">10 ₽</span><span style="background:var(--rd);color:#fff;padding:2px 8px;border-radius:3px;font-size:12px;font-weight:700">-99%</span></div>
+      </div>
+    </div>
+    <div class="gc" onclick="openModal('gta6')">
+      <img class="gc-img" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3240220/4c8d7ce5142a528bdac68c093bd1bcc720e2baee/capsule_616x353.jpg?t=1765479644" alt="GTA 6">
+      <div class="gc-bod">
+        <div class="gc-name">GTA VI — Вайс-Сити</div>
+        <div class="gc-tags"><span class="ctag">Открытый мир</span><span class="ctag">ПК</span><span class="ctag">🌟 Новинка</span></div>
+        <div class="gc-pr"><span style="color:var(--gr);font-weight:900;font-size:16px">2 799 ₽</span><span style="background:var(--ac);color:#000;padding:2px 8px;border-radius:3px;font-size:12px;font-weight:700">-30%</span></div>
+      </div>
+    </div>
+    <div class="gc" style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;gap:12px;text-align:center;cursor:default">
+      <div style="font-size:40px">🎲</div>
+      <div style="font-family:'Russo One',sans-serif;font-size:15px">Ещё 9,999+ игр</div>
+      <div style="font-size:12px;color:var(--tm)">Но зачем, если есть эти три?</div>
+      <button class="btn-p" style="padding:8px 20px;font-size:13px">Смотреть всё</button>
+    </div>
+  </div>
+
+  <div style="background:linear-gradient(135deg,var(--bgc),#1e0b3f);border:1px solid var(--bo);border-radius:12px;padding:32px;text-align:center;margin-bottom:40px;box-shadow:var(--sh)">
+    <div style="font-family:'Russo One',sans-serif;font-size:24px;margin-bottom:24px">🎮 Почему ЖЫР лучше Steam?</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px;text-align:left">
+      <div style="background:rgba(124,58,237,.1);border:1px solid var(--bo);border-radius:8px;padding:16px"><div style="font-size:24px;margin-bottom:8px">💰</div><div style="font-weight:700;margin-bottom:4px">Дешевле</div><div style="font-size:12px;color:var(--td)">CS2 всего за 10 рублей. Steam берёт 2000. Разница очевидна.</div></div>
+      <div style="background:rgba(124,58,237,.1);border:1px solid var(--bo);border-radius:8px;padding:16px"><div style="font-size:24px;margin-bottom:8px">🎯</div><div style="font-weight:700;margin-bottom:4px">Читы в комплекте</div><div style="font-size:12px;color:var(--td)">Зачем тренироваться, если можно сразу с аимботом?</div></div>
+      <div style="background:rgba(124,58,237,.1);border:1px solid var(--bo);border-radius:8px;padding:16px"><div style="font-size:24px;margin-bottom:8px">🟣</div><div style="font-weight:700;margin-bottom:4px">Фиолетовый</div><div style="font-size:12px;color:var(--td)">Steam синий. ЖЫР фиолетовый. Победитель очевиден.</div></div>
+      <div style="background:rgba(124,58,237,.1);border:1px solid var(--bo);border-radius:8px;padding:16px"><div style="font-size:24px;margin-bottom:8px">💀</div><div style="font-weight:700;margin-bottom:4px">Леша в панике</div><div style="font-size:12px;color:var(--td)">Наши игры настолько крутые, что Леша бросил школу ради Rust.</div></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="fi-i">
+    <div class="flogo">ЖЫР</div>
+    <div class="flinks"><a href="#">О нас</a><a href="#">Вакансии</a><a href="#">Условия</a><a href="#">Конфиденциальность</a><a href="#">Поддержка</a><a href="#">Возвраты</a><a href="#">Печеньки 🍪</a></div>
+    <div class="fcp">© 2025 ЖЫР Корпорэйшн. Все права защищены жыром. Все торговые марки принадлежат их уважаемым владельцам.<br>ЖЫР не несёт ответственности за то, что Леша прогуливает школу из-за Rust.</div>
+  </div>
+</footer>
+
+<!-- GTA 6 MODAL -->
+<div class="ov" id="modal-gta6">
+  <div class="modal">
+    <button class="mcl" onclick="closeModal('gta6')">✕</button>
+    <img class="mhi" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3240220/4c8d7ce5142a528bdac68c093bd1bcc720e2baee/capsule_616x353.jpg?t=1765479644" alt="GTA6">
+    <div class="mbody">
+      <div class="ml">
+        <div class="mbc"><a href="#">Все игры</a> › <a href="#">Экшен</a> › <a href="#">Rockstar</a> › Grand Theft Auto VI</div>
+        <div class="mtitle">Grand Theft Auto VI</div>
+        <div class="rrow" style="margin-bottom:20px"><div class="rstars">★★★★★</div><div class="rtext"><strong>Крайне положительные</strong> (1,337,666) &nbsp;|&nbsp; Rockstar North</div></div>
+        <div class="mshots">
+          <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3240220/d61184a98c1cf2db2b08b2999c04b0519e3615bb/ss_d61184a98c1cf2db2b08b2999c04b0519e3615bb.600x338.jpg?t=1765479644" alt="">
+          <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3240220/8340fd391012e12be7e4c02e65801a2648a6b60e/ss_8340fd391012e12be7e4c02e65801a2648a6b60e.600x338.jpg?t=1765479644" alt="">
+          <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3240220/f2e70b5823510daa062293ff0b03821e1dee2d37/ss_f2e70b5823510daa062293ff0b03821e1dee2d37.600x338.jpg?t=1765479644" alt="">
+        </div>
+        <div class="mabout">
+          <h3>Об этой игре</h3>
+          <p>Добро пожаловать в <strong>Вайс-Сити</strong> — солнечный мегаполис, где деньги, преступность и ламборгини сливаются в одну безумную смесь. Познакомьтесь с <strong>Лусией</strong> и <strong>Джейсоном</strong> — парой аферистов, которые хотят одного: пережить этот город.</p>
+          <p>GTA VI — крупнейший прыжок серии за всю её историю. Открытый мир нового поколения, живые NPC, экономика преступного мира и особняк у океана в комплекте.</p>
+          <div class="mbox">🎮 <strong>Только в ЖЫР:</strong> GTA VI вышла на ПК РАНЬШЕ, чем на консолях. Да. Вы правильно прочитали. Rockstar не знает об этом, но ЖЫР уже выложил. Цените эксклюзив. 🌟</div>
+          <h3 style="margin-top:20px">Что нового в GTA VI</h3>
+          <p>🗺️ Карта в 4 раза больше GTA V — Вайс-Сити + окрестности<br>👥 Два главных героя: Лусия (впервые женщина!) и Джейсон<br>🚗 Более 700 транспортных средств включая реактивные яхты<br>🏦 Ограбления с планированием в реальном времени<br>🎵 Лучший саундтрек серии — 300+ треков</p>
+        </div>
+      </div>
+      <div class="mr">
+        <div class="msh">Отзывы</div>
+        <div class="mrev"><div class="rt">Крайне положительные</div><div class="rc">91% из 1,337,666 позитивные</div></div>
+        <div class="mrev"><div class="rt">Недавние: Крайне положительные</div><div class="rc">94% из 99,999 за 30 дней</div></div>
+        <div class="msh">Дата выхода</div>
+        <div style="font-size:13px;color:var(--td)">2025 — только в ЖЫР 🎉</div>
+        <div class="msh">Разработчик / Издатель</div>
+        <div style="font-size:13px;color:var(--td)">Rockstar North / Rockstar Games</div>
+        <div class="msh">Купить</div>
+        <div class="mbox-buy">
+          <div class="btp">Grand Theft Auto VI</div>
+          <div class="bpr"><span class="disc">-30%</span><span class="orig">3 999 ₽</span><span class="final">2 799 ₽</span></div>
+          <button class="btn-buy" style="width:100%">В корзину 🛒</button>
+          <div style="font-size:11px;color:var(--tm);margin-top:8px">🔥 Акция заканчивается через 3 дня!</div>
+        </div>
+        <div class="ftsec">
+          <div class="msh">Особенности</div>
+          <div class="fi"><span class="ico">👥</span> Одиночная + GTA Online</div>
+          <div class="fi"><span class="ico">🏆</span> Достижения ЖЫР</div>
+          <div class="fi"><span class="ico">🎮</span> Поддержка контроллера</div>
+          <div class="fi"><span class="ico">🟣</span> Фиолетовый интерфейс</div>
+        </div>
+      </div>
+    </div>
+    <div class="mfoo">
+      <div><span class="ftag new" style="display:inline-block;margin-bottom:4px">ПК ЭКСКЛЮЗИВ ЖЫР</span><div style="font-size:12px;color:var(--td)">Экшен · Открытый мир · Криминал · Вайс-Сити</div></div>
+      <button class="btn-buy" onclick="closeModal('gta6')">В корзину — 2 799 ₽ 🛒</button>
+    </div>
+  </div>
+</div>
+
+<!-- RUST MODAL -->
+<div class="ov" id="modal-rust">
+  <div class="modal">
+    <button class="mcl" onclick="closeModal('rust')">✕</button>
+    <img class="mhi" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/252490/c05e66e166b0fc5fc2a06711d7bfa1b4cb2f45f6/capsule_616x353.jpg?t=1771871433" alt="Rust">
+    <div class="mbody">
+      <div class="ml">
+        <div class="mbc"><a href="#">Все игры</a> › <a href="#">Выживание</a> › <a href="#">Facepunch</a> › Rust — Рейд на Лешу</div>
+        <div class="mtitle">Rust — Рейд на Лешу</div>
+        <div class="rrow" style="margin-bottom:20px"><div class="rstars">★★★★★</div><div class="rtext"><strong>Очень положительные</strong> (1,120,224) &nbsp;|&nbsp; Facepunch Studios</div></div>
+        <div class="mshots">
+          <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/252490/ss_271feae67943bdc141c1249aba116349397e9ba9.600x338.jpg?t=1771871433" alt="">
+          <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/252490/ss_e825b087b95e51c3534383cfd75ad6e8038147c3.600x338.jpg?t=1771871433" alt="">
+          <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/252490/ss_0e646f1a70e5cb8eed00efef8adb9579d40d5b2e.600x338.jpg?t=1771871433" alt="">
+        </div>
+        <div class="mabout">
+          <h3>Об этой игре</h3>
+          <p>В Rust одна цель — <strong>выжить</strong>. Всё хочет тебя убить: дикая природа, другие игроки, голод, жажда и Леша с соседнего сервера.</p>
+          <div class="mbox">💀 <strong>ЭКСКЛЮЗИВНОЕ ЗАДАНИЕ ЖЫР:</strong><br><br>Найди <strong>Лешу</strong> на сервере. Леша — тот парень, который строит базу у тебя под носом и ворует железо. Срейди его базу, сожги всё дерево, забери сокровища. Когда Леша зайдёт и увидит пепелище — он с такой скоростью выбежит из школы, что учителя не успеют среагировать. 🏫🔥</div>
+          <h3 style="margin-top:20px">Как правильно рейдить Лешу</h3>
+          <p><strong>Шаг 1:</strong> 🌙 Дождись ночи — Леша засыпает в 2 часа<br><strong>Шаг 2:</strong> 💣 Скрафти 10 С4 и рокет-лаунчер<br><strong>Шаг 3:</strong> 🏠 Взорви дверь его хижины (деревянная, ха)<br><strong>Шаг 4:</strong> 📦 Забери весь металл, еду и AK<br><strong>Шаг 5:</strong> 📝 Оставь записку "Привет от ЖЫРа"<br><strong>Шаг 6:</strong> 😂 Наблюдай как Леша в чате пишет "АААА ЧЁЕЕЕЕ"</p>
+          <div class="mbox r" style="margin-top:12px">⚠️ ЖЫР не несёт ответственности за то, что Леша прогуляет школу, расстроит маму или получит двойку по математике.</div>
+        </div>
+      </div>
+      <div class="mr">
+        <div class="msh">Отзывы</div>
+        <div class="mrev"><div class="rt">Очень положительные</div><div class="rc">87% из 1,120,224 позитивные</div></div>
+        <div class="mrev"><div class="rt">Недавние</div><div class="rc">84% из 11,392 за 30 дней</div></div>
+        <div class="msh">Дата выхода</div>
+        <div style="font-size:13px;color:var(--td)">8 февраля 2018 (Леша появился позже)</div>
+        <div class="msh">Купить</div>
+        <div class="mbox-buy">
+          <div class="btp">Rust — Рейд на Лешу Edition</div>
+          <div class="bpr"><span class="disc">-40%</span><span class="orig">3 499 ₽</span><span class="final">1 999 ₽</span></div>
+          <button class="btn-buy" style="width:100%">В корзину 💀</button>
+          <div style="font-size:11px;color:var(--tm);margin-top:8px">Включает: гайд "Как найти Лешу на любом сервере"</div>
+        </div>
+        <div class="ftsec">
+          <div class="msh">Особенности</div>
+          <div class="fi"><span class="ico">💀</span> Выживание</div>
+          <div class="fi"><span class="ico">🏗️</span> Крафт и строительство</div>
+          <div class="fi"><span class="ico">⚔️</span> PvP рейды</div>
+          <div class="fi"><span class="ico">🌊</span> Морское обновление</div>
+          <div class="fi"><span class="ico">😂</span> Леша в панике</div>
+          <div class="fi"><span class="ico">🟣</span> Фиолетовый ЖЫР</div>
+        </div>
+      </div>
+    </div>
+    <div class="mfoo">
+      <div><span class="ftag grn" style="display:inline-block;margin-bottom:4px">💀 РЕЙД НА ЛЕШУ</span><div style="font-size:12px;color:var(--td)">Выживание · Крафт · Рейды · Слёзы Лёши</div></div>
+      <button class="btn-buy" onclick="closeModal('rust')">В корзину — 1 999 ₽ 💀</button>
+    </div>
+  </div>
+</div>
+
+<!-- CS2 MODAL -->
+<div class="ov" id="modal-cs2">
+  <div class="modal">
+    <button class="mcl" onclick="closeModal('cs2')">✕</button>
+    <img class="mhi" src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/730/capsule_616x353.jpg?t=1749053861" alt="CS2">
+    <div class="mbody">
+      <div class="ml">
+        <div class="mbc"><a href="#">Все игры</a> › <a href="#">Шутеры</a> › <a href="#">Valve</a> › CS2 ВЕРСИЯ ЖЫР</div>
+        <div class="mtitle">Counter-Strike 2<br><span style="color:var(--rd);font-size:18px">ВЕРСИЯ ЖЫР</span></div>
+        <div class="rrow" style="margin-bottom:20px"><div class="rstars">★★★★★</div><div class="rtext"><strong>Легендарные</strong> (9,497,837) &nbsp;|&nbsp; Valve + ЖЫР</div></div>
+        <div class="mshots">
+          <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/730/ss_796601d9d67faf53486eeb26d0724347cea67ddc.600x338.jpg?t=1749053861" alt="">
+          <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/730/ss_d830cfd0550fbb64d80e803e93c929c3abb02056.600x338.jpg?t=1749053861" alt="">
+          <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/730/ss_13bb35638c0267759276f511ee97064773b37a51.600x338.jpg?t=1749053861" alt="">
+        </div>
+        <div class="mabout">
+          <h3>Об этой игре</h3>
+          <p>Более двух десятилетий Counter-Strike предоставлял элитный соревновательный опыт. Теперь в версии <strong>ЖЫР</strong> мы добавили всё, что Valve забыла включить с самого начала.</p>
+          <div class="mbox" style="border-color:var(--rd);background:rgba(239,68,68,.08)">
+            <div class="cbadge">🎯 ЖЫР ЭДИШН — ВСТРОЕННЫЕ ЧИТЫ</div><br>
+            Да. <strong>В комплекте идёт аимбот, вольхак и спинбот.</strong> А ещё патроны теперь нормальные — они просто не кончаются. Никогда. Перезарядка? Удалена из игры навсегда.
+          </div>
+          <h3 style="margin-top:20px">Что включено в версию ЖЫР</h3>
+          <p>🎯 <strong>Аимбот:</strong> Автоматически попадает в голову<br>👁️ <strong>Вольхак:</strong> Видишь всех сквозь стены<br>💫 <strong>Спинбот:</strong> Тебя практически невозможно убить<br>💣 <strong>Нормальные патроны:</strong> Больше не кончаются никогда<br>🔫 <strong>Бесконечный магазин:</strong> Перезарядки нет<br>💸 <strong>Все скины бесплатно:</strong> Дракон-Лор в базе<br>🏆 <strong>Глобальная Элита:</strong> С первой игры гарантирована</p>
+          <div class="mbox r">⚠️ ЖЫР гарантирует, что VAC-бан не придёт первые 24 часа. После — не наша проблема. Наслаждайтесь ответственно. Или нет.</div>
+        </div>
+      </div>
+      <div class="mr">
+        <div class="msh">Отзывы</div>
+        <div class="mrev"><div class="rt">Очень положительные</div><div class="rc">86% из 9,497,837 позитивные</div></div>
+        <div class="mrev mix"><div class="rt">Недавние: Смешанные</div><div class="rc">78% — "хотим нормальные патроны" (уже есть!)</div></div>
+        <div class="msh">Дата выхода</div>
+        <div style="font-size:13px;color:var(--td)">2012 (Valve) / 2025 (ЖЫР Эдишн)</div>
+        <div class="msh">Купить версию ЖЫР</div>
+        <div class="mbox-buy">
+          <div class="cbadge">💀 СО ВСТРОЕННЫМИ ЧИТАМИ</div>
+          <div class="btp">CS2 — Версия ЖЫР (с читами)</div>
+          <div class="bpr"><span class="disc" style="background:var(--rd)">-99%</span><span class="orig">1 109 ₽</span><span class="final">10 ₽</span></div>
+          <button class="btn-buy red-btn" style="width:100%">В корзину — 10 ₽ 🎯</button>
+          <div style="font-size:11px;color:var(--tm);margin-top:8px">Включает: читы, ∞ патроны, скин Дракон-Лор</div>
+        </div>
+        <div style="font-size:12px;color:var(--td);padding:10px;background:rgba(239,68,68,.08);border-radius:6px;border:1px solid rgba(239,68,68,.2)">💡 Базовая версия (без читов) бесплатна в Steam. Но зачем, если есть ЖЫР за 10 рублей?</div>
+        <div class="ftsec">
+          <div class="msh">Особенности ЖЫР</div>
+          <div class="fi"><span class="ico">🎯</span> Аимбот в комплекте</div>
+          <div class="fi"><span class="ico">👁️</span> Вольхак включён</div>
+          <div class="fi"><span class="ico">♾️</span> Бесконечные патроны</div>
+          <div class="fi"><span class="ico">💸</span> Все скины бесплатно</div>
+          <div class="fi"><span class="ico">🏆</span> Глобальная Элита сразу</div>
+          <div class="fi"><span class="ico">🟣</span> Фиолетовый интерфейс</div>
+        </div>
+      </div>
+    </div>
+    <div class="mfoo">
+      <div><span class="ftag red" style="display:inline-block;margin-bottom:4px">🎯 СО ВСТРОЕННЫМИ ЧИТАМИ</span><div style="font-size:12px;color:var(--td)">FPS · Шутер · Соревновательный · С читами · 10 рублей</div></div>
+      <button class="btn-buy red-btn" onclick="closeModal('cs2')">В корзину — 10 ₽ 🎯</button>
+    </div>
+  </div>
+</div>
+
+<script>
+function openModal(id){document.getElementById('modal-'+id).classList.add('show');document.body.style.overflow='hidden'}
+function closeModal(id){document.getElementById('modal-'+id).classList.remove('show');document.body.style.overflow=''}
+document.querySelectorAll('.ov').forEach(o=>o.addEventListener('click',function(e){if(e.target===this)closeModal(this.id.replace('modal-',''))}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.ov.show').forEach(o=>closeModal(o.id.replace('modal-','')))});
+</script>
+</body>
+</html>
